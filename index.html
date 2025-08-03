@@ -24,10 +24,37 @@
 
       h1 {
         font-size: 26px;
-        margin-bottom: 40px;
+        margin-bottom: 60px;
         color: #2c3e50;
         text-align: center;
         font-weight: 600;
+      }
+
+      .input-container {
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .input-container label {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        margin-right: 10px;
+      }
+
+      .input-container input[type="text"] {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 250px;
+        font-size: 16px;
+        transition: box-shadow 0.3s;
+      }
+
+      .input-container input[type="text"]:focus {
+        outline: none;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
       }
 
       .card-container {
@@ -77,11 +104,19 @@
       }
 
       a#front_side {
-        background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+        background: linear-gradient(
+          135deg,
+          rgba(144, 238, 144, 0.4),
+          rgba(34, 139, 34, 0.3)
+        );
       }
 
       a#back_side {
-        background: linear-gradient(135deg, #e1bee7, #f8bbd0);
+        background: linear-gradient(
+          135deg,
+          rgba(205, 133, 63, 0.35),
+          rgba(160, 82, 45, 0.3)
+        );
       }
 
       .card-title {
@@ -102,24 +137,42 @@
         justify-content: center;
         font-size: 32px;
         color: #ff6f61;
+        object-fit: cover;
       }
 
       @media (max-width: 600px) {
         .card-container {
           flex-direction: column;
         }
+
+        .input-container input[type="text"] {
+          width: 90%;
+        }
       }
     </style>
   </head>
   <body>
-    <h1>MSK School New ID Card Design</h1>
+    <h1>Students ID Card Print</h1>
+
+    <!-- Student ID Input -->
+    <div class="input-container">
+      <label for="student_id">Student ID:</label>
+      <input
+        type="text"
+        id="student_id"
+        name="student_id"
+        placeholder="Enter your ID"
+      />
+    </div>
+
+    <!-- ID Card Links -->
     <div class="card-container">
       <a href="front.html" class="card-box" id="front_side" target="_blank">
-        <img src="assets/school_logo.png" class="badge" alt="" />
+        <img src="assets/school_logo.png" class="badge" alt="Logo" />
         <div class="card-title">Front Side</div>
       </a>
       <a href="back.html" class="card-box" id="back_side" target="_blank">
-        <img src="assets/school_logo.png" class="badge" alt="" />
+        <img src="assets/school_logo.png" class="badge" alt="Logo" />
         <div class="card-title">Back Side</div>
       </a>
     </div>
