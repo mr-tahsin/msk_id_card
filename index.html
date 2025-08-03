@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MSK School New ID Card Design</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fce4ec, #e0f7fa);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+        margin-bottom: 40px;
+        color: #2c3e50;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+
+      a.card-box {
+        width: 220px;
+        height: 320px;
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        text-decoration: none;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        padding: 20px;
+      }
+
+      a.card-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transform: skewX(-20deg);
+        transition: left 0.5s;
+      }
+
+      a.card-box:hover::before {
+        left: 100%;
+      }
+
+      a.card-box:hover {
+        transform: scale(1.04);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      a#front_side {
+        background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      }
+
+      a#back_side {
+        background: linear-gradient(135deg, #e1bee7, #f8bbd0);
+      }
+
+      .card-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 20px;
+        color: #2d3436;
+      }
+
+      .badge {
+        width: 70px;
+        height: 70px;
+        background-color: #fff;
+        border-radius: 50%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #ff6f61;
+      }
+
+      @media (max-width: 600px) {
+        .card-container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MSK School New ID Card Design</h1>
+    <div class="card-container">
+      <a href="front.html" class="card-box" id="front_side" target="_blank">
+        <img src="assets/school_logo.png" class="badge" alt="" />
+        <div class="card-title">Front Side</div>
+      </a>
+      <a href="back.html" class="card-box" id="back_side" target="_blank">
+        <img src="assets/school_logo.png" class="badge" alt="" />
+        <div class="card-title">Back Side</div>
+      </a>
+    </div>
+  </body>
+</html>

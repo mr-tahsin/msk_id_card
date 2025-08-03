@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ID Card - MASCO School</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        padding: 20px;
+      }
+
+      .id-card {
+        width: 211px;
+        height: 334px;
+        background: #ffffff;
+        margin: 10px auto;
+        border-radius: 13px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 4px solid #4c7241;
+      }
+
+      .header_strip {
+        background-color: #8f6f50;
+        height: 2px;
+        width: 100%;
+      }
+
+      .header {
+        background-color: #4c7241;
+        color: white;
+        padding: 13px 5px 10px;
+        font-size: 13px;
+        text-align: center;
+        font-weight: bolder;
+        line-height: 1.3;
+      }
+
+      .badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+      }
+
+      .badge img {
+        width: 35px;
+        height: auto;
+      }
+
+      .beacon {
+        color: #ba3a4d;
+        font-weight: bold;
+        font-size: 12px;
+        margin: 8px 0 3px;
+        text-align: center;
+      }
+
+      .photo {
+        text-align: center;
+        margin-top: 3px;
+      }
+
+      .photo img {
+        width: 80px;
+        height: 75px;
+        object-fit: cover;
+        border: 2px solid #3b6331;
+        border-radius: 4px;
+      }
+
+      .info {
+        text-align: center;
+        padding: 6px 4px;
+        color: #333;
+      }
+
+      .info h2 {
+        color: #1c441e;
+        font-size: 12px;
+        margin: 5px 0;
+      }
+
+      .info p {
+        font-size: 10px;
+        margin: 2px 0;
+      }
+
+      .info-table {
+        margin: 0 auto;
+        border-collapse: collapse;
+        font-size: 7px;
+        color: #333;
+      }
+
+      .info-table td {
+        padding: 2px 4px;
+        text-align: center;
+        border: 1px solid #ccc;
+      }
+
+      .info-table td:first-child {
+        width: 40%;
+        color: #000000;
+        font-weight: normal;
+        font-size: 8px;
+      }
+
+      .info-table td[colspan] {
+        font-weight: bold;
+        color: #000;
+      }
+
+      .signature {
+        text-align: center;
+        padding-top: 0px;
+      }
+
+      .signature img {
+        width: 48px;
+        height: auto;
+      }
+
+      .signature p {
+        font-size: 8px;
+        margin-top: -7px;
+        color: #000000;
+      }
+
+      .underline {
+        width: 83px;
+        height: 0.3px;
+        margin: -4px auto 10px;
+        background-color: #000000;
+      }
+
+      .footer_strip {
+        background-color: #8f6f50;
+        height: 2px;
+        width: 100%;
+      }
+
+      .footer {
+        background-color: #3b6331;
+        color: white;
+        padding: 4px 22px 14px 9px;
+        font-size: 7px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .footer img {
+        width: 20px;
+        height: auto;
+      }
+
+      /* School logo */
+      .logo-outer {
+        position: absolute;
+        top: 30px;
+        left: 6px;
+        width: 23px;
+        height: 23px;
+        background: white;
+        transform: rotate(46deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1px;
+        z-index: 10;
+      }
+
+      .logo-red-diamond,
+      .logo-red-diamond-2 {
+        width: 20px;
+        height: 20px;
+        background: #8f6f50;
+        transform: rotate(0deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1px;
+      }
+
+      .logo-circle {
+        width: 18px;
+        height: 18px;
+        background: white;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        transform: rotate(-46deg);
+      }
+
+      .logo-outer-2 {
+        position: absolute;
+        width: 23px;
+        height: 23px;
+        background: white;
+        transform: rotate(44deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 2px;
+        z-index: 110;
+        top: 286px;
+        left: 167px;
+      }
+
+      .logo-outer-2 .logo-circle img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+        border-radius: 20%;
+        transform: rotate(-46deg);
+      }
+
+      .floating-rect-1 {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        background-color: #c5ddc7;
+        border-radius: 5px;
+        transform: rotate(46deg);
+        top: 267px;
+        left: 181px;
+        z-index: 5;
+      }
+
+      .floating-rect-2 {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background-color: #4c7241;
+        border-radius: 8px;
+        transform: rotate(42deg);
+        top: 45px;
+        left: 10px;
+        z-index: 0;
+      }
+
+      .floating-rect-3 {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        background-color: #c5ddc7;
+        border-radius: 8px;
+        transform: rotate(49deg);
+        top: 30px;
+        left: -15px;
+        z-index: 0;
+      }
+
+      .floating-rect-4 {
+        position: absolute;
+        width: 20px;
+        height: 25px;
+        background-color: #4c7241;
+        border-radius: 4px;
+        transform: rotate(44deg);
+        top: 268px;
+        left: 170px;
+        z-index: 0;
+      }
+    </style>
+  </head>
+
+  <!--Start the main body of raw code-->
+  <body>
+    <div class="id-card">
+      <div>
+        <div class="header">MASCO School Kanchan</div>
+        <div class="logo-outer">
+          <div class="logo-red-diamond">
+            <div class="logo-circle">
+              <img src="assets/school_logo.png" alt="MSK Logo" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header_strip"></div>
+      <div class="beacon">BEACON</div>
+
+      <div class="photo">
+        <img src="assets/student-photo.jpg" alt="Elma Nurin" />
+      </div>
+
+      <div class="info">
+        <h2>Elma Nurin</h2>
+        <table class="info-table">
+          <tr>
+            <td>Grade:</td>
+            <td colspan="3"><strong>I</strong></td>
+          </tr>
+          <tr>
+            <td>ID:</td>
+            <td colspan="3"><strong>23350013</strong></td>
+          </tr>
+          <tr>
+            <td>Session:</td>
+            <td colspan="3"><strong>2025–2026</strong></td>
+          </tr>
+          <tr>
+            <td>D.O.B:</td>
+            <td colspan="3"><strong>21/05/2019</strong></td>
+          </tr>
+          <tr>
+            <td>Blood Group:</td>
+            <td colspan="3"><strong>A+ (ve)</strong></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="signature">
+        <img src="assets/sign.PNG" alt="Signature" />
+        <div class="underline"></div>
+        <p>Authorised Signature</p>
+      </div>
+
+      <span class="footer_strip"></span>
+      <div class="footer">
+        <span>An Educational Enterprise of MASCO Group</span>
+      </div>
+
+      <!-- floating shapes and bottom logo -->
+      <div class="floating-rect-1"></div>
+      <div class="floating-rect-2"></div>
+      <div class="floating-rect-3"></div>
+      <div class="floating-rect-4"></div>
+
+      <div class="logo-outer-2">
+        <div class="logo-red-diamond-2">
+          <div class="logo-circle">
+            <img src="assets/MascoLogo_Original.png" alt="MSK Logo Copy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

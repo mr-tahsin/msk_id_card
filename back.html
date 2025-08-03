@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MSK ID Card Back</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        position: relative;
+        margin: 0;
+        height: 100vh;
+        background: #fff;
+      }
+
+      #mainOuterBorder {
+        position: relative;
+        width: 211px;
+        height: 334px;
+        border: 4px solid #4c7241;
+        border-radius: 13px;
+        background: white;
+        margin: auto;
+        overflow: hidden;
+      }
+
+      .chevron-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        z-index: 10;
+      }
+
+      .chevron {
+        position: relative;
+        width: 100%;
+        height: 50px;
+      }
+
+      .chevron::before {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #4e6c3e;
+        clip-path: polygon(0 78%, 50% 30%, 100% 78%, 100% 0, 0 0);
+        z-index: 0;
+      }
+
+      .chevron::after {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #6e3820;
+        clip-path: polygon(0 80%, 50% 30%, 100% 80%, 100% 0, 0 0);
+        z-index: 1;
+      }
+
+      /* Bottom Chevron Using SVG */
+      .bottom-strip-fixed {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 211px;
+        height: 37px;
+        overflow: hidden;
+      }
+
+      .bottom-strip-fixed svg {
+        width: 101%;
+        height: 100%;
+        display: block;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        padding: 60px 10px 60px;
+        text-align: center;
+        font-size: 11px;
+        color: #333;
+      }
+
+      .parent-table {
+        margin: 0 auto 8px;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+
+      .parent-table td {
+        padding: 3px 6px;
+        border: 1px solid #ccc;
+      }
+
+      .parent-table td:first-child {
+        font-weight: bold;
+        background-color: #f3f3f3;
+        color: #4c7241;
+      }
+
+      .date-info {
+        margin: 6px 0;
+        font-size: 11px;
+      }
+
+      .red {
+        color: red;
+        font-weight: bold;
+      }
+
+      .return-msg {
+        margin-top: 8px;
+        font-weight: bold;
+        font-size: 12px;
+        text-decoration: underline;
+      }
+
+      .school-name {
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 6px;
+      }
+
+      .contact-info {
+        font-size: 10px;
+        line-height: 1.3;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+
+  <!--Start the main body of raw code-->
+  <body>
+    <div id="mainOuterBorder">
+      <!-- Top Chocolate Chevron -->
+      <div class="chevron-container">
+        <div class="chevron"></div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content">
+        <table class="parent-table">
+          <tr>
+            <td>Father:</td>
+            <td>Md. Rafiqul Islam</td>
+          </tr>
+          <tr>
+            <td>Mob #</td>
+            <td>01715-223581</td>
+          </tr>
+          <tr>
+            <td>Mother:</td>
+            <td>Mst. Jhanra Begum</td>
+          </tr>
+          <tr>
+            <td>Mob #</td>
+            <td>01954-272265</td>
+          </tr>
+        </table>
+
+        <img
+          src="assets/school_logo.png"
+          alt="MSK Logo"
+          style="
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px; /* adjust size as needed */
+            opacity: 0.1; /* watermark transparency */
+            transform: translate(-50%, -50%);
+            pointer-events: none; /* so it doesn't interfere with clicks */
+            z-index: 1;
+          "
+        />
+
+        <div class="date-info">
+          <p><strong>Date of Issue:</strong> 01/07/2025</p>
+          <p class="red">Date of Expiry: 30/06/2026</p>
+        </div>
+
+        <div class="return-msg">If found, please return to</div>
+
+        <div class="school-name">MASCO SCHOOL KANCHAN</div>
+
+        <div class="contact-info">
+          Kanchan, Rupganj, Narayanganj-1461<br />
+          Cell: +880 1313-037003<br />
+          Phone: +8809639194194 (Ex-9090)<br />
+          E-mail: hr_admin@msk.edu.bd<br />
+          Website: https://msk.edu.bd
+        </div>
+      </div>
+
+      <!-- Bottom Chevron SVG -->
+      <div class="bottom-strip-fixed">
+        <svg viewBox="0 0 211 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient
+              id="splitGradient"
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="0"
+              spreadMethod="pad"
+            >
+              <stop offset="49.5%" stop-color="#4c7241" />
+              <stop offset="50.5%" stop-color="#6e3820" />
+            </linearGradient>
+          </defs>
+          <!-- Full bottom polygon with gradient fill -->
+          <polygon
+            points="0,0 105.5,36 211,0 211,44 0,44"
+            fill="url(#splitGradient)"
+          />
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>
